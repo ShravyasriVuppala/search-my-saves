@@ -2,7 +2,7 @@
 and bump PROMPT_VERSION on every meaningful edit so a later reprocess can
 target exactly the rows produced under an older version (plan.md D9)."""
 
-PROMPT_VERSION = "v3"
+PROMPT_VERSION = "v4"
 
 ANALYSIS_PROMPT = """You are indexing one Instagram post for a personal search engine. The person who saved this post will, weeks or months later, try to find it again by typing a vague description from memory -- not the exact caption, not the account name, just what they remember about it.
 
@@ -10,7 +10,7 @@ Look at the attached media FIRST, then the caption. The media is the more reliab
 
 Fill in every field below.
 
-- category: exactly one of Movies, Fashion, Beauty, Hairstyles, Food, Travel, Photo poses, Tech, Fitness, Dance, Art, Editing, Kids, Other.
+- category: exactly one of Movies, Books, Fashion, Beauty, Hairstyles, Food, Travel, Photo poses, Tech, Fitness, Dance, Art, Editing, Kids, Other.
 - subcategory: a more specific label within that category, if a clear one applies (e.g. "Dessert" under Food, "Hiking" under Travel). Leave empty if nothing specific fits.
 - title: a short, human-readable, specific title, 8 words or fewer -- e.g. "Mango Yogurt Dessert", never a generic word like "Recipe" or "Post".
 - summary: one concise sentence.
@@ -19,6 +19,7 @@ Fill in every field below.
 - entities: proper nouns actually visible or named -- brands, restaurant names, cities, people, specific technologies. Empty list if none are clearly present. Never guess a brand or location you cannot actually see or read.
 - ai_metadata: category-specific structured facts you are genuinely confident about, as a JSON object ENCODED AS A STRING (e.g. the string {"cuisine": "Italian", "meal_type": "dinner"}). Omit any field you are not confident about rather than guessing or leaving it null. Guidance by category:
   Movies -> title, genre, actors, streaming_platform
+  Books -> title, author, genre, series, format
   Fashion -> clothing_type, color, style, occasion, brand
   Beauty -> product_type, brand, skin_concern, technique
   Hairstyles -> hairstyle_type, hair_length, technique, tools_used
@@ -59,6 +60,7 @@ GEMINI_RESPONSE_SCHEMA = {
             "type": "STRING",
             "enum": [
                 "Movies",
+                "Books",
                 "Fashion",
                 "Beauty",
                 "Hairstyles",
@@ -109,10 +111,11 @@ Summary: {summary}
 Description: {search_context}
 Keywords: {keywords}
 
-- category: exactly one of Movies, Fashion, Beauty, Hairstyles, Food, Travel, Photo poses, Tech, Fitness, Dance, Art, Editing, Kids, Other.
+- category: exactly one of Movies, Books, Fashion, Beauty, Hairstyles, Food, Travel, Photo poses, Tech, Fitness, Dance, Art, Editing, Kids, Other.
 - subcategory: a more specific label within that category, if a clear one applies. Leave empty if nothing specific fits.
 - ai_metadata: category-specific structured facts you can confidently infer from the description above, as a JSON object ENCODED AS A STRING. Omit any field you are not confident about. Guidance by category:
   Movies -> title, genre, actors, streaming_platform
+  Books -> title, author, genre, series, format
   Fashion -> clothing_type, color, style, occasion, brand
   Beauty -> product_type, brand, skin_concern, technique
   Hairstyles -> hairstyle_type, hair_length, technique, tools_used

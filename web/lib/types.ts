@@ -8,6 +8,7 @@ export type ProcessingStatus = "PENDING" | "PROCESSING" | "COMPLETED" | "FAILED"
 
 export type Category =
   | "Movies"
+  | "Books"
   | "Fashion"
   | "Beauty"
   | "Hairstyles"
@@ -104,6 +105,7 @@ export interface CategoryCount {
 
 export const CATEGORIES: Category[] = [
   "Movies",
+  "Books",
   "Fashion",
   "Beauty",
   "Hairstyles",
