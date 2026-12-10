@@ -11,6 +11,7 @@ from datetime import datetime
 # same list rather than each keeping their own copy to drift out of sync.
 VALID_CATEGORIES = {
     "Movies",
+    "Books",
     "Fashion",
     "Beauty",
     "Hairstyles",
